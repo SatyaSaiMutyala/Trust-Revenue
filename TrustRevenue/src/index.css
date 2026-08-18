@@ -1,0 +1,230 @@
+/* ===== Design tokens — ported 1:1 from the source dashboard ===== */
+:root {
+  --side: #0f3125;
+  --side-2: #0b2419;
+  --side-hi: #123a2b;
+  --side-line: rgba(255, 255, 255, 0.08);
+
+  /* ===== Sidebar theme, shared with Trust-Prism ===== */
+  --side-grad: linear-gradient(180deg, #1e6b5e 0%, #1a5f54 45%, #17534a 100%);
+  --side-ink: #cfe3d9;
+  --side-hover: rgba(255, 255, 255, 0.08);
+  --side-active: linear-gradient(135deg, rgba(0, 180, 154, 0.45), rgba(0, 180, 154, 0.18));
+  --side-active-ring: inset 0 0 0 1px rgba(120, 220, 200, 0.35);
+  --side-label: rgba(255, 255, 255, 0.5);
+  --side-badge-bg: rgba(255, 255, 255, 0.14);
+  --side-badge-ink: #e8f3ee;
+  --prism-brand: #00b49a;
+  --prism-accent: #f0b429;
+  --mint: #3ecf8e;
+  --mint-2: #7fe3bf;
+  --tealink: #78a795;
+  --tealdim: #4d7666;
+  --gold: #f2c21a;
+  --gold-2: #e0a800;
+  --cream: #f4f2ea;
+  --card: #ffffff;
+  --card-2: #faf9f4;
+  --ink: #15211b;
+  --ink-2: #54635a;
+  --muted: #8b978f;
+  --border: #e6e3d8;
+  --grid: #eae7dc;
+  --axis: #d5d1c4;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --s4: #eda100;
+  --s5: #e87ba4;
+  --good: #0ca30c;
+  --good-ink: #0a7d18;
+  --warn: #c98a00;
+  --crit: #d03b3b;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  --disp: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(20, 40, 30, 0.05), 0 8px 24px rgba(20, 40, 30, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.45;
+}
+/* Form controls don't inherit fonts by default, and MUI's ButtonBase sets no
+   font-family — without this, buttons/inputs fall back to the UA font (Arial). */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--mint);
+  color: #04160e;
+}
+
+/* ===== utility text roles ===== */
+.mono {
+  font-family: var(--mono);
+}
+.lbl {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 11px;
+  color: var(--muted);
+}
+.code {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* ===== scrollbars ===== */
+.side-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--side-hi) transparent;
+}
+.side-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+.side-scroll::-webkit-scrollbar-thumb {
+  background: var(--side-hi);
+  border-radius: 8px;
+}
+
+/* ===== hover tooltip (charts, heatmap, map tiles) ===== */
+.tip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1400;
+  background: #0c281d;
+  color: #eaf3ee;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transition: 0.1s;
+  max-width: 250px;
+}
+
+/* ===== svg chart classes ===== */
+svg .gl {
+  stroke: var(--grid);
+}
+svg .ax {
+  fill: var(--muted);
+  font-size: 11px;
+  font-family: var(--mono);
+}
+.barlabel {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--mono);
+}
+.barname {
+  fill: var(--ink-2);
+  font-size: 12px;
+}
+
+/* ===== table primitives kept as CSS (sticky head + dense rows) ===== */
+.tbl {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+.tbl th,
+.tbl td {
+  padding: 10px 14px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--grid);
+}
+.tbl th {
+  position: sticky;
+  top: 0;
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  user-select: none;
+  z-index: 1;
+}
+.tbl th.sortable {
+  cursor: pointer;
+}
+.tbl th.num,
+.tbl td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.tbl tbody tr:hover {
+  background: var(--card-2);
+}
+.tbl td.disc {
+  color: var(--s2);
+  font-weight: 600;
+}
+
+/* heatmap table variant — fills its card, scrolls only when the card gets too narrow */
+table.heat {
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 12px;
+  width: 100%;
+  min-width: 860px;
+}
+/* the row-label column hugs its text so the district columns share the leftover width evenly */
+table.heat th:first-child,
+table.heat td:first-child {
+  width: 1%;
+  white-space: nowrap;
+}
+table.heat th {
+  position: static;
+  background: transparent;
+  text-transform: none;
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 4px;
+  letter-spacing: 0;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+table.heat th.gh {
+  cursor: pointer;
+}
+table.heat th.gh:hover {
+  color: var(--s1);
+}
+table.heat td {
+  padding: 0;
+}
+td.hm {
+  min-width: 34px;
+  height: 30px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  border-radius: 6px;
+  font-size: 11px;
+}

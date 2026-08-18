@@ -1,0 +1,38 @@
+{
+  "name": "trust-revenue-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Revenue Ops API — channels, leads, accounts, influencer payouts",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test:batch01": "node tests/batch01-auth-team.mjs",
+    "test:batch02": "node tests/batch02-ledger.mjs",
+    "load:ledger": "node scripts/load-sample-ledger.mjs",
+    "test:batch03": "node tests/batch03-leads.mjs",
+    "test:batch04": "node tests/batch04-accounts.mjs",
+    "test:slab": "node tests/slab-math.mjs",
+    "test:batch05": "node tests/batch05-influencers.mjs",
+    "test:batch06": "node tests/batch06-options.mjs",
+    "test:batch07": "node tests/batch07-geo.mjs",
+    "load:geo": "node scripts/load-sample-geo.mjs",
+    "seed": "node src/seed.js",
+    "seed:fresh": "node src/seed.js --fresh",
+    "audit:indexes": "node scripts/audit-indexes.mjs",
+    "test:batch08": "node tests/batch08-hardening.mjs",
+    "test:all": "node tests/run-all.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.6.2",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.20.1",
+    "morgan": "^1.10.1",
+    "zod": "^4.4.3"
+  }
+}

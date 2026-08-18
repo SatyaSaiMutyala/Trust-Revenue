@@ -1,0 +1,15 @@
+{
+  "short_name": "Trust Revenue",
+  "name": "Trust Revenue — Revenue Ops",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "type": "image/png",
+      "sizes": "any"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#1e6b5e",
+  "background_color": "#f4f2ea"
+}
