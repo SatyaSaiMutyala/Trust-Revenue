@@ -69,7 +69,7 @@ export default function LoginPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Trust <span>Swaero Circle Society</span>
+              Trust <span>Swaeros Health Machine</span>
             </a>
             <p className="tr-app-desc">
               Revenue operations across every channel. Track collections, margins, leads and influencer payouts in one
