@@ -63,9 +63,14 @@ export default function LoginPage() {
               <img src={`${process.env.PUBLIC_URL}/brand-logo.png`} alt="TrustLab Diagnostics" />
             </div>
             <div className="tr-brand-sub">Diagnostics Private Limited</div>
-            <div className="tr-app-title">
-              Trust <span>Revenue</span>
-            </div>
+            <a
+              className="tr-app-title"
+              href="https://trustrevenue.mytrustlab.co.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Trust <span>Swaero Circle Society</span>
+            </a>
             <p className="tr-app-desc">
               Revenue operations across every channel. Track collections, margins, leads and influencer payouts in one
               place.
