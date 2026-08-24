@@ -86,6 +86,7 @@ test('adding a teammate posts the form and the row appears', async () => {
   await user.click(addUser());
   await user.type(await screen.findByPlaceholderText(/Anita Sharma/i), 'Nisha Reddy');
   await user.type(screen.getByPlaceholderText(/trustlab.co.in/i), 'nisha@trustlab.co.in');
+  await user.type(screen.getByPlaceholderText(/At least 6 characters/i), 'nisha12345');
   await user.click(screen.getByRole('button', { name: /Save user/i }));
 
   await waitFor(() => expect(sent('POST /users')).toHaveLength(1));
@@ -93,6 +94,7 @@ test('adding a teammate posts the form and the row appears', async () => {
     name: 'Nisha Reddy',
     email: 'nisha@trustlab.co.in',
     role: 'Analyst',
+    password: 'nisha12345',
   });
   expect(await screen.findByText('User added')).toBeInTheDocument();
   await waitFor(() => expect(within(table()).getByText('Nisha Reddy')).toBeInTheDocument());
@@ -153,4 +155,62 @@ test('a refused write surfaces the API error instead of losing it', async () => 
 
   expect(await screen.findByText('Admin access required')).toBeInTheDocument();
   expect(within(rowFor('Teammate 2')).getByRole('button', { name: 'Disable' })).toBeInTheDocument();
+});
+
+test('Admin is never offered when creating a teammate', async () => {
+  const user = userEvent.setup();
+  await renderUsers();
+
+  await user.click(addUser());
+  // the form renders above the filter bar, so its Role select is the first in the DOM
+  await screen.findByPlaceholderText(/Anita Sharma/i);
+  await user.click(within(document.querySelector('main')).getAllByRole('combobox')[0]);
+
+  const offered = screen.getAllByRole('option').map((o) => o.textContent);
+  // one Admin by design — a second could remove the first and lock everyone out
+  expect(offered).not.toContain('Admin');
+  expect(offered).toEqual(expect.arrayContaining(['Manager', 'Analyst', 'Viewer']));
+});
+
+test('editing the Admin keeps their own role in the list, so it cannot blank out', async () => {
+  const user = userEvent.setup();
+  await renderUsers();
+
+  // DEMO_USER is the Admin; editing them must still render "Admin" in the field
+  await user.click(within(rowFor(DEMO_USER.name)).getByRole('button', { name: 'Edit' }));
+  const roleField = within(document.querySelector('main')).getAllByRole('combobox')[0];
+  expect(roleField).toHaveTextContent('Admin');
+});
+
+test('a new teammate needs a password, and a short one never leaves the browser', async () => {
+  const user = userEvent.setup();
+  await renderUsers();
+
+  await user.click(addUser());
+  await user.type(await screen.findByPlaceholderText(/Anita Sharma/i), 'Short Pass');
+  await user.type(screen.getByPlaceholderText(/trustlab.co.in/i), 'short@trustlab.co.in');
+
+  // no password at all
+  await user.click(screen.getByRole('button', { name: /Save user/i }));
+  expect(await screen.findByText('Password is required')).toBeInTheDocument();
+  expect(sent('POST /users')).toHaveLength(0);
+
+  // under the six-character floor
+  await user.type(screen.getByPlaceholderText(/At least 6 characters/i), 'abc');
+  await user.click(screen.getByRole('button', { name: /Save user/i }));
+  expect(await screen.findByText(/Password must be at least 6 characters/i)).toBeInTheDocument();
+  expect(sent('POST /users')).toHaveLength(0);
+});
+
+test('editing someone never asks for a password — that is what the key button is for', async () => {
+  const user = userEvent.setup();
+  await renderUsers();
+
+  await user.click(within(rowFor('Teammate 2')).getByRole('button', { name: 'Edit' }));
+  await screen.findByPlaceholderText(/Anita Sharma/i);
+  expect(screen.queryByPlaceholderText(/At least 6 characters/i)).not.toBeInTheDocument();
+
+  await user.click(screen.getByRole('button', { name: /Save user/i }));
+  await waitFor(() => expect(sent('PATCH /users/u2')).toHaveLength(1));
+  expect(sent('PATCH /users/u2')[0].body.password).toBeUndefined();
 });

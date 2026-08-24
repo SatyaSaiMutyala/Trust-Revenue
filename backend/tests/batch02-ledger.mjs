@@ -9,7 +9,7 @@ import "dotenv/config";
 import mongoose from "mongoose";
 import Transaction from "../src/models/Transaction.js";
 
-const API = process.env.API_URL || "http://localhost:5000/api";
+const API = process.env.API_URL || "http://localhost:5001/api";
 const ADMIN = { email: "venkata@mytrustlab.com", password: "UBMWjYp74zaW" };
 const PROBES = { $or: [{ barcode: /^TEST-IMPORT-/ }, { barcode: /^BAD-/ }, { barcode: /^H\d+$/ }] };
 

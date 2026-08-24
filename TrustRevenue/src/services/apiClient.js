@@ -6,7 +6,7 @@
  * can be shown to a person as-is.
  */
 
-const BASE_URL = (process.env.REACT_APP_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
+const BASE_URL = (process.env.REACT_APP_API_URL || "http://localhost:5001/api").replace(/\/$/, "");
 const TOKEN_KEY = "trustlab_token";
 
 /** An API failure. `status` is 0 when the request never reached the server. */

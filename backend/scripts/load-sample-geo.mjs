@@ -10,7 +10,7 @@ import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 const { CONDITIONS, TESTS, AGES, GENDERS } = require("../src/config/geo.js");
 
-const API = process.env.API_URL || "http://localhost:5000/api";
+const API = process.env.API_URL || "http://localhost:5001/api";
 const EMAIL = process.env.SEED_EMAIL || "venkata@mytrustlab.com";
 const PASSWORD = process.env.SEED_PASSWORD_LOGIN || "UBMWjYp74zaW";
 

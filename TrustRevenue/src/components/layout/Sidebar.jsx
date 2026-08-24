@@ -93,7 +93,7 @@ export default function Sidebar() {
   const { data: team } = useUsersQuery({ limit: 1 });
   const user = useAppSelector(selectAuthUser);
   // only the channels this account is scoped to — the API would refuse the rest anyway
-  const { visibleChannels } = usePermissions();
+  const { visibleChannels, isAdmin } = usePermissions();
   const [confirmOpen, setConfirmOpen] = useState(false);
   // same cache key the dashboard uses, so this costs no extra request
   const { data: summary } = useSummaryQuery({ range });
@@ -175,11 +175,14 @@ export default function Sidebar() {
           ))}
         </NavSection>
 
+        {/* settings are an Admin concern — the team, commission tiers and the pick-lists */}
+        {isAdmin && (
         <NavSection heading="Settings">
           <NavItem icon="☺" label="Users" badge={team ? team.total : <ShimmerText chars={2} tone="light" />} current={tab === 'users'} onClick={() => go('users')} />
           <NavItem icon="％" label="Influencer Shares" current={tab === 'influencers'} onClick={() => go('influencers')} />
           <NavItem icon="▾" label="Dropdowns" current={tab === 'options'} onClick={() => go('options')} />
         </NavSection>
+        )}
       </Box>
 
       <Box sx={{ p: '14px 18px', borderTop: '1px solid rgba(255,255,255,.1)' }}>

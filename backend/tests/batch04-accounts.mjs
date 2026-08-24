@@ -1,6 +1,6 @@
 // Batch 04 — Accounts. Self-cleaning: every record it creates is removed at the end.
 // Needs the sample ledger loaded so the metrics endpoint has something to aggregate.
-const API = process.env.API_URL || "http://localhost:5000/api";
+const API = process.env.API_URL || "http://localhost:5001/api";
 const ADMIN = { email: "venkata@mytrustlab.com", password: "UBMWjYp74zaW" };
 const TAG = "batch04";
 

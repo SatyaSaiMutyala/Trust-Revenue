@@ -113,17 +113,13 @@ test('a Viewer can still open account metrics but cannot delete', async () => {
 
 /* ---------------- role: team ---------------- */
 
-test('the team screen is Admin-only to change — a Manager sees it read-only', async () => {
+test('a Manager cannot reach the team screen at all', async () => {
   await signInAs({ role: 'Manager' });
   goTo(setTab('users'));
 
-  await screen.findByText('Teammate 2');
-  expect(screen.getByText(/read-only access/i)).toBeInTheDocument();
-  expect(within(main()).queryByRole('button', { name: /Add User/i })).not.toBeInTheDocument();
-
-  const row = within(main()).getByText('Teammate 2').closest('tr');
-  expect(within(row).queryByRole('button', { name: 'Disable' })).not.toBeInTheDocument();
-  expect(within(row).queryByRole('button', { name: 'Remove' })).not.toBeInTheDocument();
+  // it used to render read-only; settings are now closed to non-Admins outright
+  expect(await screen.findByText(/Settings is Admin only/i)).toBeInTheDocument();
+  expect(within(main()).queryByText('Teammate 2')).not.toBeInTheDocument();
 });
 
 test('an Admin manages the team', async () => {
@@ -138,17 +134,45 @@ test('an Admin manages the team', async () => {
 
 /* ---------------- role: settings ---------------- */
 
-test('a Viewer cannot edit commission tiers or pick-lists', async () => {
+test('a Viewer cannot reach commission tiers or pick-lists', async () => {
   await signInAs({ role: 'Viewer' });
 
   goTo(setTab('influencers'));
-  await screen.findByDisplayValue('Primary Partner');
-  expect(screen.getByText(/read-only access/i)).toBeInTheDocument();
-  expect(within(main()).queryByRole('button', { name: /Add influencer/i })).not.toBeInTheDocument();
-  expect(within(main()).queryByRole('button', { name: /Add tier/i })).not.toBeInTheDocument();
+  expect(await screen.findByText(/Settings is Admin only/i)).toBeInTheDocument();
+  expect(screen.queryByDisplayValue('Primary Partner')).not.toBeInTheDocument();
 
   goTo(setTab('options'));
-  await screen.findByText('Lead sources');
-  expect(within(main()).queryByPlaceholderText(/Add lead sources/i)).not.toBeInTheDocument();
-  expect(within(main()).queryByRole('button', { name: 'Reset' })).not.toBeInTheDocument();
+  expect(await screen.findByText(/Settings is Admin only/i)).toBeInTheDocument();
+  expect(within(main()).queryByText('Lead sources')).not.toBeInTheDocument();
+});
+
+/* ---------------- settings are Admin-only ---------------- */
+
+test('a non-Admin never sees the Settings section in the sidebar', async () => {
+  await signInAs({ role: 'Manager' });
+
+  await waitFor(() => expect(within(sidebar()).getByText('D2C')).toBeInTheDocument());
+  expect(within(sidebar()).queryByText('Settings')).not.toBeInTheDocument();
+  expect(within(sidebar()).queryByText('Users')).not.toBeInTheDocument();
+  expect(within(sidebar()).queryByText('Influencer Shares')).not.toBeInTheDocument();
+  expect(within(sidebar()).queryByText('Dropdowns')).not.toBeInTheDocument();
+});
+
+test('an Admin does', async () => {
+  await signInAs({ role: 'Admin' });
+
+  await waitFor(() => expect(within(sidebar()).getByText('Settings')).toBeInTheDocument());
+  expect(within(sidebar()).getByText('Users')).toBeInTheDocument();
+  expect(within(sidebar()).getByText('Influencer Shares')).toBeInTheDocument();
+  expect(within(sidebar()).getByText('Dropdowns')).toBeInTheDocument();
+});
+
+test('landing on a settings page as a non-Admin shows the locked panel, not the page', async () => {
+  await signInAs({ role: 'Manager' });
+
+  for (const t of ['users', 'influencers', 'options']) {
+    goTo(setTab(t));
+    expect(await screen.findByText(/Settings is Admin only/i)).toBeInTheDocument();
+    expect(within(main()).queryByRole('button', { name: /Add User/i })).not.toBeInTheDocument();
+  }
 });

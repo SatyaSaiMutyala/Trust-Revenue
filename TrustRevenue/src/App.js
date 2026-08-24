@@ -31,7 +31,7 @@ export default function App() {
   const { tab, range } = useAppSelector((s) => s.ui);
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
   const restoring = useAppSelector(selectRestoring);
-  const { canAccess } = usePermissions();
+  const { canAccess, isAdmin } = usePermissions();
  
   // Shares a cache key with the dashboards, so this adds no request of its own.
   // Declared before the early returns — hooks must run in the same order every render.
@@ -68,7 +68,7 @@ export default function App() {
         </>
       ),
       body: <OverallPage />,
-    };
+    }; 
   } else if (channel && !canAccess(tab)) {
     head = {
       crumbs: <>TrustLab / Channels / <b>{channel.name}</b></>,
@@ -91,6 +91,14 @@ export default function App() {
         </>
       ),
       body: <ChannelPage channelId={tab} />,
+    };
+  } else if (['users', 'influencers', 'options'].includes(tab) && !isAdmin) {
+    head = {
+      crumbs: <>TrustLab / <b>Settings</b></>,
+      title: 'Settings',
+      subtitle: 'Admin only',
+      actions: null,
+      body: <NoAccess area="Settings" />,
     };
   } else if (tab === 'users') {
     head = {

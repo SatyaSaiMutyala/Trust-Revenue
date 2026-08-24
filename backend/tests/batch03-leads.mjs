@@ -1,5 +1,5 @@
 // Batch 03 — Leads pipeline. Self-cleaning: every record it creates is removed at the end.
-const API = process.env.API_URL || "http://localhost:5000/api";
+const API = process.env.API_URL || "http://localhost:5001/api";
 const ADMIN = { email: "venkata@mytrustlab.com", password: "UBMWjYp74zaW" };
 const TAG = "batch03"; // every fixture carries this so cleanup can find them
 

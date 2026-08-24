@@ -6,7 +6,7 @@ import "dotenv/config";
 import mongoose from "mongoose";
 import GeoCell from "../src/models/GeoCell.js";
 
-const API = process.env.API_URL || "http://localhost:5000/api";
+const API = process.env.API_URL || "http://localhost:5001/api";
 const ADMIN = { email: "venkata@mytrustlab.com", password: "UBMWjYp74zaW" };
 const TAG = "batch07";
 const PROBES = { city: /^ZZ Probe/ };

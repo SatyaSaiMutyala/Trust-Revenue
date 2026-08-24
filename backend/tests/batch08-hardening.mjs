@@ -1,6 +1,6 @@
 // Batch 08 — Hardening & ops: security headers, validation, rate limiting, seed data.
 // Self-cleaning.
-const API = process.env.API_URL || "http://localhost:5000/api";
+const API = process.env.API_URL || "http://localhost:5001/api";
 const ROOT = API.replace(/\/api$/, "");
 const ADMIN = { email: "venkata@mytrustlab.com", password: "UBMWjYp74zaW" };
 const TAG = "batch08";

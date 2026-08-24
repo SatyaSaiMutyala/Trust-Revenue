@@ -1,7 +1,7 @@
 // Batch 01 — Auth & Team. Exercises every endpoint plus the guards and edge cases.
 // Every assertion is scoped to fixtures tagged `batch01`, so the suite passes
 // whether or not the database already holds seeded records.
-const API = process.env.API_URL || "http://localhost:5000/api";
+const API = process.env.API_URL || "http://localhost:5001/api";
 const ADMIN = { email: "venkata@mytrustlab.com", password: "UBMWjYp74zaW" };
 const TAG = "batch01";
 

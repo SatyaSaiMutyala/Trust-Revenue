@@ -27,6 +27,8 @@ import { TextField, SelectField, FieldLabel, PillSelect, CONTROL_SX } from '../.
 import { ChannelChip, TagChip, StatusDot, FootNote } from '../../components/common/Bits';
 
 const LIMIT = 12;
+/** Matches the server's floor, so a short one never leaves the browser. */
+const MIN_PASSWORD = 6;
 
 function ChannelCheck({ label, color, checked, disabled, onChange }) {
   return (
@@ -61,13 +63,26 @@ function ChannelCheck({ label, color, checked, disabled, onChange }) {
 
 function UserForm({ user, roles, saving, onCancel, onSave }) {
   const toast = useToast();
-  const [form, setForm] = useState({ name: '', email: '', role: 'Analyst', channels: [] });
+  // every key present from the first render, or the password input would start
+  // uncontrolled (value=undefined) and React would warn when the effect fills it in
+  const [form, setForm] = useState({ name: '', email: '', role: 'Analyst', channels: [], password: '' });
   const [all, setAll] = useState(false);
+
+  /**
+   * Admin is never on offer. There is one Admin account by design — a second one
+   * could remove the first, and then nobody can manage the team at all.
+   *
+   * The one exception is editing the Admin themselves: their existing role has to
+   * stay in the list, or the field would render blank and demote them on save.
+   */
+  const selectableRoles = roles.filter((r) => r !== 'Admin' || user?.role === 'Admin');
 
   useEffect(() => {
     const u = user || { name: '', email: '', role: 'Analyst', channels: [] };
     setAll(u.channels === 'all');
-    setForm({ name: u.name, email: u.email, role: u.role, channels: u.channels === 'all' ? [] : u.channels });
+    // password is only part of creating someone — an existing account's is changed
+    // with the 🔑 button, so it is never pre-filled here
+    setForm({ name: u.name, email: u.email, role: u.role, channels: u.channels === 'all' ? [] : u.channels, password: '' });
   }, [user]);
 
   const toggleChannel = (id) =>
@@ -81,7 +96,20 @@ function UserForm({ user, roles, saving, onCancel, onSave }) {
     const email = form.email.trim();
     if (!name) return toast('Name is required', 'error');
     if (!email) return toast('Email is required', 'error');
-    return onSave({ name, email, role: form.role, channels: all ? 'all' : form.channels });
+
+    const data = { name, email, role: form.role, channels: all ? 'all' : form.channels };
+
+    // only on create — the server enforces the same six-character floor
+    if (!user) {
+      const password = form.password.trim();
+      if (!password) return toast('Password is required', 'error');
+      if (password.length < MIN_PASSWORD) {
+        return toast(`Password must be at least ${MIN_PASSWORD} characters`, 'error');
+      }
+      data.password = password;
+    }
+
+    return onSave(data);
   };
 
   return (
@@ -106,9 +134,31 @@ function UserForm({ user, roles, saving, onCancel, onSave }) {
           <TextField label="Email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} placeholder="name@trustlab.co.in" />
         </Grid>
         <Grid size={{ xs: 12, md: 4 }}>
-          <SelectField label="Role" value={form.role} onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))} options={roles} />
+          <SelectField label="Role" value={form.role} onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))} options={selectableRoles} />
         </Grid>
       </Grid>
+
+      {/* creating only — an existing account's password is changed with the 🔑 button */}
+      {!user && (
+        <Grid container spacing={1.75} sx={{ mb: 1.75 }}>
+          <Grid size={{ xs: 12, md: 4 }}>
+            <TextField
+              label="Password"
+              required
+              value={form.password}
+              onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
+              placeholder={`At least ${MIN_PASSWORD} characters`}
+              inputProps={{ style: { fontFamily: 'var(--mono)' } }}
+            />
+          </Grid>
+          <Grid size={{ xs: 12, md: 8 }}>
+            <FieldLabel>&nbsp;</FieldLabel>
+            <Box sx={{ fontSize: 12, color: 'var(--muted)', pt: '10px' }}>
+              They sign in with this. Shown in clear so you can read it out — ask them to change it afterwards.
+            </Box>
+          </Grid>
+        </Grid>
+      )}
 
       <FieldLabel>Channel access</FieldLabel>
       <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
@@ -125,11 +175,6 @@ function UserForm({ user, roles, saving, onCancel, onSave }) {
         ))}
       </Box>
 
-      {!user && (
-        <FootNote>
-          A new teammate starts with the default password and is expected to change it on first sign-in.
-        </FootNote>
-      )}
 
       <Box sx={{ display: 'flex', gap: 1.25, justifyContent: 'flex-end', mt: 2 }}>
         <AppButton onClick={onCancel} disabled={saving}>Cancel</AppButton>

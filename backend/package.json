@@ -21,7 +21,8 @@
     "seed:fresh": "node src/seed.js --fresh",
     "audit:indexes": "node scripts/audit-indexes.mjs",
     "test:batch08": "node tests/batch08-hardening.mjs",
-    "test:all": "node tests/run-all.mjs"
+    "test:all": "node tests/run-all.mjs",
+    "wipe": "node scripts/wipe.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

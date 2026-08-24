@@ -1,5 +1,5 @@
 // Batch 06 — Dropdown options. Self-cleaning: resets every list it touches at the end.
-const API = process.env.API_URL || "http://localhost:5000/api";
+const API = process.env.API_URL || "http://localhost:5001/api";
 const ADMIN = { email: "venkata@mytrustlab.com", password: "UBMWjYp74zaW" };
 const TAG = "batch06";
 

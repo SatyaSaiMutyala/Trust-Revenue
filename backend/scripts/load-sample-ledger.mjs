@@ -7,7 +7,7 @@
  * Deterministic: the same day produces the same rows, so re-running corrects
  * the existing records rather than piling up duplicates.
  */
-const API = process.env.API_URL || "http://localhost:5000/api";
+const API = process.env.API_URL || "http://localhost:5001/api";
 const EMAIL = process.env.SEED_EMAIL || "venkata@mytrustlab.com";
 const PASSWORD = process.env.SEED_PASSWORD_LOGIN || "UBMWjYp74zaW";
 

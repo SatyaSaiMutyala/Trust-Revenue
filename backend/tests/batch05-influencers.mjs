@@ -1,6 +1,6 @@
 // Batch 05 — Influencer payouts. Self-cleaning.
 // Needs the sample ledger loaded so payouts have real channel revenue to work from.
-const API = process.env.API_URL || "http://localhost:5000/api";
+const API = process.env.API_URL || "http://localhost:5001/api";
 const ADMIN = { email: "venkata@mytrustlab.com", password: "UBMWjYp74zaW" };
 const TAG = "batch05";
 
