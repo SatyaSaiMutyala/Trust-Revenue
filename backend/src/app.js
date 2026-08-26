@@ -15,6 +15,7 @@ const influencersRouter = require("./routes/influencers");
 const optionsRouter = require("./routes/options");
 const transactionsRouter = require("./routes/transactions");
 const geoRouter = require("./routes/geo");
+const serviceRouter = require("./routes/service");
 
 const app = express();
 
@@ -60,6 +61,8 @@ app.use("/api/influencers", influencersRouter);
 app.use("/api/options", optionsRouter);
 app.use("/api/transactions", transactionsRouter);
 app.use("/api/geo", geoRouter);
+// server-to-server, shared-key: SalesPulse adds transactions against accounts here
+app.use("/api/service", serviceRouter);
 
 app.get("/", (req, res) => {
   res.json({ service: "trust-revenue-backend", status: "ok" });

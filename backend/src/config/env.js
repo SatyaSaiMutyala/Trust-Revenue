@@ -13,6 +13,11 @@ module.exports = {
     expiresIn: process.env.JWT_EXPIRES_IN || "7d",
   },
   seedPassword: process.env.SEED_PASSWORD || "trustlab123",
+  service: {
+    // shared secret another server sends as X-Api-Key. Unset means the service
+    // routes stay switched off rather than open.
+    apiKey: (process.env.SERVICE_API_KEY || "").trim(),
+  },
   rateLimit: {
     windowMs: Number(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000, // 15 minutes
     // only failed sign-ins count, so these can stay tight without annoying anyone

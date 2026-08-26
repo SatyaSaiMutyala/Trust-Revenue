@@ -22,7 +22,8 @@
     "audit:indexes": "node scripts/audit-indexes.mjs",
     "test:batch08": "node tests/batch08-hardening.mjs",
     "test:all": "node tests/run-all.mjs",
-    "wipe": "node scripts/wipe.js"
+    "wipe": "node scripts/wipe.js",
+    "test:batch09": "node tests/batch09-service.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

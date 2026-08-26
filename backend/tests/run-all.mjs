@@ -20,6 +20,7 @@ const SUITES = [
   ["06 options", "batch06-options.mjs"],
   ["07 geo", "batch07-geo.mjs"],
   ["08 hardening", "batch08-hardening.mjs"],
+  ["09 service api", "batch09-service.mjs"],
 ];
 
 const run = (file) =>
